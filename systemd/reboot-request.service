@@ -1,0 +1,7 @@
+[Unit]
+Description=Neustart auf Anforderung aus dem Node-RED Dashboard
+
+[Service]
+Type=oneshot
+# Kein "rm -f": Ohne gelöschte Anforderung kein Neustart, sonst droht eine Neustart-Schleife
+ExecStart=/bin/sh -c 'rm "@REQUEST_FILE@" && systemctl reboot'

@@ -1,0 +1,8 @@
+[Unit]
+Description=Wartet auf Neustart-Anforderung aus dem Node-RED Dashboard
+
+[Path]
+PathExists=@REQUEST_FILE@
+
+[Install]
+WantedBy=multi-user.target

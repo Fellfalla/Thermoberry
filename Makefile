@@ -29,11 +29,22 @@ docker_compose:
 	sudo apt-get update
 	sudo apt-get install docker-compose-plugin
 
+.PHONY: reboot_service
+reboot_service: # Installs the systemd units which reboot the host on request of the dashboard
+reboot_service:
+	for unit in reboot-request.path reboot-request.service; do \
+		sed 's|@REQUEST_FILE@|$(CURDIR)/nodered/reboot-request|g' systemd/$$unit | sudo tee /etc/systemd/system/$$unit > /dev/null || exit 1; \
+	done
+	sudo systemctl daemon-reload
+	sudo systemctl enable reboot-request.path
+	sudo systemctl restart reboot-request.path
+
 .PHONY: setup
 setup:
 	make docker_install
 	make docker_rootless
 	make docker_compose
+	make reboot_service
 
 .PHONY: run
 run: # Runs the docker container with according environment variables and enables autostart

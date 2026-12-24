@@ -373,7 +373,9 @@
             "eee189fc3ba7c14f",
             "31e44b21d46d968f",
             "0aab4e251c11b784",
-            "95e4cf146a79408e"
+            "95e4cf146a79408e",
+            "5b1f0c7ad2e94a01",
+            "5b1f0c7ad2e94a02"
         ],
         "x": 274,
         "y": 2091.5,
@@ -2108,18 +2110,67 @@
         ]
     },
     {
+        "id": "5b1f0c7ad2e94a01",
+        "type": "ui_toast",
+        "z": "84fc9f46c4b65c0e",
+        "g": "e0ce2b8fee72a2da",
+        "position": "dialog",
+        "displayTime": "3",
+        "highlight": "",
+        "sendall": false,
+        "outputs": 1,
+        "ok": "Neu starten",
+        "cancel": "Abbrechen",
+        "raw": false,
+        "topic": "Neustart",
+        "name": "Neustart bestätigen",
+        "x": 600,
+        "y": 2140,
+        "wires": [
+            [
+                "5b1f0c7ad2e94a02"
+            ]
+        ]
+    },
+    {
+        "id": "5b1f0c7ad2e94a02",
+        "type": "switch",
+        "z": "84fc9f46c4b65c0e",
+        "g": "e0ce2b8fee72a2da",
+        "name": "bestätigt?",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "Neu starten",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 780,
+        "y": 2140,
+        "wires": [
+            [
+                "6c7ca138678c6b2a"
+            ]
+        ]
+    },
+    {
         "id": "6c7ca138678c6b2a",
         "type": "exec",
         "z": "84fc9f46c4b65c0e",
         "g": "e0ce2b8fee72a2da",
-        "command": "sudo reboot",
+        "command": "touch /data/reboot-request",
         "addpay": false,
         "append": "",
         "useSpawn": "false",
         "timer": "",
         "oldrc": false,
         "name": "",
-        "x": 770,
+        "x": 960,
         "y": 2140,
         "wires": [
             [],
@@ -2684,7 +2735,7 @@
         "bgcolor": "red",
         "className": "",
         "icon": "",
-        "payload": "",
+        "payload": "Raspberry wirklich neu starten? Die Heizungssteuerung ist kurz unterbrochen.",
         "payloadType": "str",
         "topic": "",
         "topicType": "str",
@@ -2692,7 +2743,7 @@
         "y": 2140,
         "wires": [
             [
-                "6c7ca138678c6b2a"
+                "5b1f0c7ad2e94a01"
             ]
         ]
     },
