@@ -44,3 +44,6 @@ node_modules/
 
 # Credential key
 .env
+
+# Reboot request of the dashboard, see systemd/
+reboot-request
