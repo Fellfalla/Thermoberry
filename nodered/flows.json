@@ -341,14 +341,7 @@
             "974decfed7ad8f7d",
             "df747313d19d292a",
             "2fe6700250a381bf",
-            "8ee412ef1fb8487f",
-            "6055fb308b5951b4",
-            "a8a6b47de708541d",
-            "90f61624ee599340",
-            "b5c3d2893586c57f",
-            "c2bc38edfba70378",
-            "12ef5d32413be9f7",
-            "89b7e04bf76eccbb"
+            "8ee412ef1fb8487f"
         ],
         "x": 334,
         "y": 99,
@@ -447,7 +440,6 @@
             "c72db5b481f660e3",
             "9aa9aa563a3dadc2",
             "c46a6881b9402084",
-            "0383fb6de2c5ffe8",
             "f7addac754e6966d",
             "625d62981ced86a6",
             "cbbe40ae3867fb2b"
@@ -690,7 +682,8 @@
         "name": "Heizung",
         "icon": "dashboard",
         "disabled": false,
-        "hidden": false
+        "hidden": false,
+        "order": 1
     },
     {
         "id": "a4d65fc0.4b0f28",
@@ -698,7 +691,8 @@
         "name": "Verlauf",
         "icon": "dashboard",
         "disabled": false,
-        "hidden": false
+        "hidden": false,
+        "order": 2
     },
     {
         "id": "ebb1ed1c.5ebe2",
@@ -706,7 +700,8 @@
         "name": "Home",
         "icon": "dashboard",
         "disabled": false,
-        "hidden": false
+        "hidden": false,
+        "order": 4
     },
     {
         "id": "970798f9.ff53c8",
@@ -714,7 +709,8 @@
         "name": "Tools",
         "icon": "dashboard",
         "disabled": false,
-        "hidden": false
+        "hidden": false,
+        "order": 3
     },
     {
         "id": "63dfa255.33424c",
@@ -843,7 +839,7 @@
             },
             "darkTheme": {
                 "default": "#097479",
-                "baseColor": "#ec7000",
+                "baseColor": "#ff8000",
                 "baseFont": "Lucida Sans Unicode,Lucida Grande,sans-serif",
                 "edited": true,
                 "reset": false
@@ -857,11 +853,11 @@
             "themeState": {
                 "base-color": {
                     "default": "#097479",
-                    "value": "#ec7000",
+                    "value": "#ff8000",
                     "edited": true
                 },
                 "page-titlebar-backgroundColor": {
-                    "value": "#ec7000",
+                    "value": "#ff8000",
                     "edited": false
                 },
                 "page-backgroundColor": {
@@ -873,7 +869,7 @@
                     "edited": false
                 },
                 "group-textColor": {
-                    "value": "#ff9739",
+                    "value": "#ffa64d",
                     "edited": false
                 },
                 "group-borderColor": {
@@ -889,7 +885,7 @@
                     "edited": false
                 },
                 "widget-backgroundColor": {
-                    "value": "#ec7000",
+                    "value": "#ff8000",
                     "edited": false
                 },
                 "widget-borderColor": {
@@ -2102,8 +2098,7 @@
         "y": 240,
         "wires": [
             [
-                "47e8196dc47f1de3",
-                "90f61624ee599340"
+                "47e8196dc47f1de3"
             ]
         ]
     },
@@ -2402,7 +2397,6 @@
         "y": 1760,
         "wires": [
             [
-                "0383fb6de2c5ffe8",
                 "cbbe40ae3867fb2b"
             ]
         ]
@@ -3308,7 +3302,7 @@
         "dot": false,
         "ymin": "20",
         "ymax": "80",
-        "removeOlder": "12",
+        "removeOlder": "16",
         "removeOlderPoints": "",
         "removeOlderUnit": "3600",
         "cutout": 0,
@@ -3353,7 +3347,7 @@
         "dot": false,
         "ymin": "20",
         "ymax": "80",
-        "removeOlder": "12",
+        "removeOlder": "16",
         "removeOlderPoints": "",
         "removeOlderUnit": "3600",
         "cutout": 0,
@@ -3482,24 +3476,8 @@
         "y": 140,
         "wires": [
             []
-        ]
-    },
-    {
-        "id": "0383fb6de2c5ffe8",
-        "type": "rpi-gpio out",
-        "z": "84fc9f46c4b65c0e",
-        "d": true,
-        "g": "0dbbbbeba1311e07",
-        "name": "Pumpe Brauchwasser",
-        "pin": "22",
-        "set": false,
-        "level": "0",
-        "freq": "",
-        "out": "out",
-        "bcm": true,
-        "x": 1280,
-        "y": 1760,
-        "wires": []
+        ],
+        "d": true
     },
     {
         "id": "cbbe40ae3867fb2b",
@@ -3588,232 +3566,6 @@
         "x": 1730,
         "y": 580,
         "wires": []
-    },
-    {
-        "id": "6055fb308b5951b4",
-        "type": "mqtt in",
-        "z": "84fc9f46c4b65c0e",
-        "d": true,
-        "g": "8f1b21d8c0c0ebb9",
-        "name": "",
-        "topic": "sensors/heizkreis/vorlauf_ist",
-        "qos": "0",
-        "datatype": "auto",
-        "broker": "bcebf477.ab97e8",
-        "inputs": 0,
-        "x": 480,
-        "y": 460,
-        "wires": [
-            [
-                "12ef5d32413be9f7",
-                "90f61624ee599340"
-            ]
-        ]
-    },
-    {
-        "id": "a8a6b47de708541d",
-        "type": "mqtt in",
-        "z": "84fc9f46c4b65c0e",
-        "d": true,
-        "g": "8f1b21d8c0c0ebb9",
-        "name": "",
-        "topic": "mischer/heizkreis/vorlauf_soll",
-        "qos": "0",
-        "datatype": "auto",
-        "broker": "bcebf477.ab97e8",
-        "inputs": 0,
-        "x": 480,
-        "y": 360,
-        "wires": [
-            [
-                "c2bc38edfba70378",
-                "90f61624ee599340",
-                "b5c3d2893586c57f"
-            ]
-        ]
-    },
-    {
-        "id": "90f61624ee599340",
-        "type": "delay",
-        "z": "84fc9f46c4b65c0e",
-        "d": true,
-        "g": "8f1b21d8c0c0ebb9",
-        "name": "",
-        "pauseType": "timed",
-        "timeout": "5",
-        "timeoutUnits": "seconds",
-        "rate": "1",
-        "nbRateUnits": "2",
-        "rateUnits": "minute",
-        "randomFirst": "1",
-        "randomLast": "5",
-        "randomUnits": "seconds",
-        "drop": true,
-        "outputs": 1,
-        "x": 860,
-        "y": 320,
-        "wires": [
-            [
-                "89b7e04bf76eccbb"
-            ]
-        ]
-    },
-    {
-        "id": "b5c3d2893586c57f",
-        "type": "debug",
-        "z": "84fc9f46c4b65c0e",
-        "d": true,
-        "g": "8f1b21d8c0c0ebb9",
-        "name": "Dash",
-        "active": false,
-        "tosidebar": true,
-        "console": false,
-        "tostatus": false,
-        "complete": "payload",
-        "targetType": "msg",
-        "statusVal": "",
-        "statusType": "auto",
-        "x": 820,
-        "y": 420,
-        "wires": []
-    },
-    {
-        "id": "c2bc38edfba70378",
-        "type": "ui_chart",
-        "z": "84fc9f46c4b65c0e",
-        "d": true,
-        "g": "8f1b21d8c0c0ebb9",
-        "name": "",
-        "group": "526921e2.2519f",
-        "order": 2,
-        "width": 0,
-        "height": 0,
-        "label": "Vorlauftemperatur Soll",
-        "chartType": "line",
-        "legend": "false",
-        "xformat": "HH:mm:ss",
-        "interpolate": "linear",
-        "nodata": "Keine Daten",
-        "dot": false,
-        "ymin": "20",
-        "ymax": "60",
-        "removeOlder": "1",
-        "removeOlderPoints": "",
-        "removeOlderUnit": "3600",
-        "cutout": 0,
-        "useOneColor": false,
-        "useUTC": false,
-        "colors": [
-            "#1f77b4",
-            "#aec7e8",
-            "#ff7f0e",
-            "#2ca02c",
-            "#98df8a",
-            "#d62728",
-            "#ff9896",
-            "#9467bd",
-            "#c5b0d5"
-        ],
-        "outputs": 1,
-        "useDifferentColor": false,
-        "className": "",
-        "x": 840,
-        "y": 360,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "12ef5d32413be9f7",
-        "type": "ui_chart",
-        "z": "84fc9f46c4b65c0e",
-        "d": true,
-        "g": "8f1b21d8c0c0ebb9",
-        "name": "",
-        "group": "526921e2.2519f",
-        "order": 3,
-        "width": 0,
-        "height": 0,
-        "label": "Vorlauftemperatur Ist",
-        "chartType": "line",
-        "legend": "false",
-        "xformat": "HH:mm:ss",
-        "interpolate": "linear",
-        "nodata": "Keine Daten",
-        "dot": false,
-        "ymin": "",
-        "ymax": "",
-        "removeOlder": "1",
-        "removeOlderPoints": "",
-        "removeOlderUnit": "3600",
-        "cutout": 0,
-        "useOneColor": false,
-        "useUTC": false,
-        "colors": [
-            "#1f77b4",
-            "#aec7e8",
-            "#ff7f0e",
-            "#2ca02c",
-            "#98df8a",
-            "#d62728",
-            "#ff9896",
-            "#9467bd",
-            "#c5b0d5"
-        ],
-        "outputs": 1,
-        "useDifferentColor": false,
-        "className": "",
-        "x": 840,
-        "y": 460,
-        "wires": [
-            []
-        ]
-    },
-    {
-        "id": "89b7e04bf76eccbb",
-        "type": "ui_chart",
-        "z": "84fc9f46c4b65c0e",
-        "d": true,
-        "g": "8f1b21d8c0c0ebb9",
-        "name": "",
-        "group": "8ac8701e.7362d",
-        "order": 4,
-        "width": "15",
-        "height": "5",
-        "label": "Vorlauftemperaturen Langzeit",
-        "chartType": "line",
-        "legend": "true",
-        "xformat": "HH:mm:ss",
-        "interpolate": "linear",
-        "nodata": "",
-        "dot": false,
-        "ymin": "",
-        "ymax": "",
-        "removeOlder": "20",
-        "removeOlderPoints": "",
-        "removeOlderUnit": "3600",
-        "cutout": 0,
-        "useOneColor": false,
-        "useUTC": false,
-        "colors": [
-            "#00ff00",
-            "#0000ff",
-            "#ff7f0e",
-            "#2ca02c",
-            "#98df8a",
-            "#d62728",
-            "#ff9896",
-            "#9467bd",
-            "#c5b0d5"
-        ],
-        "outputs": 1,
-        "useDifferentColor": false,
-        "className": "",
-        "x": 1130,
-        "y": 320,
-        "wires": [
-            []
-        ]
     },
     {
         "id": "6cd6394d.f6c2b8",
