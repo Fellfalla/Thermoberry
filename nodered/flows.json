@@ -4158,7 +4158,7 @@
         "z": "bcf4ea8afb5c8eb2",
         "g": "d08139ad083ea05b",
         "name": "calculate target room temp",
-        "func": "let room_temperature_night = msg.parameters.room_temperature_night;\nlet room_temperature_day = msg.parameters.room_temperature_day;\n\n\n// clock = new Date();\n// clock = datetime.datetime.now().time()\n// day_start = datetime.datetime.strptime(self.room_temperature.day_start, '%H:%M').time()\n// night_start = datetime.datetime.strptime(self.room_temperature.night_start, '%H:%M').time()\n//is_day = helpers.datetime.in_between(clock, day_start, night_start)\n\nlet is_day = true;\n\nmsg.topic = \"heizkreis/room_temperature\";\nmsg.args.target_room_temperature = is_day ? room_temperature_day : room_temperature_night;\n\nreturn [\n    msg, \n    {\n        topic: \"heizkreis/room_temperature\",\n        payload: msg.args.target_room_temperature\n    }\n];",
+        "func": "// Raumsolltemperatur abhängig von der Uhrzeit (lokale Zeit, Zeitzone des Systems)\nconst { room_temperature_night, room_temperature_day, day_start, night_start } = msg.parameters;\n\n// \"HH:MM\" -> Minuten seit Mitternacht, NaN bei ungültiger Eingabe\nfunction toMinutes(time) {\n    const match = /^([01]?\\d|2[0-3]):([0-5]\\d)$/.exec(time);\n    return match ? Number(match[1]) * 60 + Number(match[2]) : NaN;\n}\n\nconst start = toMinutes(day_start);\nconst end = toMinutes(night_start);\nconst clock = new Date();\nconst now = clock.getHours() * 60 + clock.getMinutes();\n\nlet is_day;\nif (Number.isNaN(start) || Number.isNaN(end)) {\n    node.warn(\"day_start/night_start ungültig, verwende Tagtemperatur\");\n    is_day = true;\n} else if (start <= end) {\n    is_day = now >= start && now < end;\n} else { // Tagbetrieb über Mitternacht\n    is_day = now >= start || now < end;\n}\n\nmsg.topic = \"heizkreis/room_temperature\";\nmsg.args.target_room_temperature = is_day ? room_temperature_day : room_temperature_night;\n\nreturn [\n    msg, \n    {\n        topic: \"heizkreis/room_temperature\",\n        payload: msg.args.target_room_temperature\n    }\n];",
         "outputs": 2,
         "timeout": "",
         "noerr": 0,
@@ -4276,6 +4276,20 @@
                 "pt": "msg",
                 "to": "21",
                 "tot": "num"
+            },
+            {
+                "t": "set",
+                "p": "parameters.day_start",
+                "pt": "msg",
+                "to": "08:00",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "parameters.night_start",
+                "pt": "msg",
+                "to": "19:45",
+                "tot": "str"
             }
         ],
         "action": "",
