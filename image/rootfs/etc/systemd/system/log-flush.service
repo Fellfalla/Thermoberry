@@ -1,0 +1,8 @@
+[Unit]
+Description=Logs aus dem RAM nach /data/log/system.log schreiben
+Requires=data-init.service
+After=data-init.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/log-flush

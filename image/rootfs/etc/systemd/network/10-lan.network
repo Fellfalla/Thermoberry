@@ -1,0 +1,9 @@
+[Match]
+Name=eth* en* usb*
+
+[Network]
+DHCP=yes
+
+[DHCPv4]
+# Gleiche Kennung auch nach neuem Flashen, damit der Router dieselbe IP vergibt
+ClientIdentifier=mac

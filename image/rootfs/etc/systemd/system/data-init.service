@@ -1,0 +1,15 @@
+[Unit]
+Description=Datenpartition vorbereiten
+# Bewusst kein Requires: Ohne Datenpartition läuft die Heizung im RAM weiter
+After=data.mount
+Wants=data.mount
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/data-init
+# Beim Herunterfahren die letzten Logs sichern
+ExecStop=/usr/local/sbin/log-flush
+
+[Install]
+WantedBy=multi-user.target

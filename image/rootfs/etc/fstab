@@ -1,0 +1,8 @@
+# device-timeout: Der Pi 1 braucht über 30 s, bis er die Partitionen erkennt
+# Root und Boot werden im Betrieb nie beschrieben, alles Veränderliche liegt auf /data oder im RAM
+PARTUUID=@DISKID@-02  /                 ext4   ro,noatime  0 0
+PARTUUID=@DISKID@-01  /boot/firmware    vfat   ro,nofail   0 0
+PARTUUID=@DISKID@-03  /data             ext4   noatime,nosuid,nodev,nofail,x-systemd.device-timeout=180s  0 2
+tmpfs                 /var/log          tmpfs  mode=755,size=16M,nosuid,nodev   0 0
+tmpfs                 /var/tmp          tmpfs  mode=1777,size=32M,nosuid,nodev  0 0
+tmpfs                 /var/lib/systemd  tmpfs  mode=755,size=8M,nosuid,nodev    0 0

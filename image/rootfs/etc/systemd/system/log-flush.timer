@@ -1,0 +1,10 @@
+[Unit]
+Description=Logs alle 5 Minuten schreiben
+
+[Timer]
+OnActiveSec=5min
+OnUnitActiveSec=5min
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target

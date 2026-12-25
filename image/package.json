@@ -1,0 +1,9 @@
+{
+  "name": "heizung",
+  "private": true,
+  "dependencies": {
+    "node-red": "4.1.20",
+    "node-red-contrib-ds18b20": "0.0.3",
+    "node-red-node-pi-gpio": "2.0.8"
+  }
+}

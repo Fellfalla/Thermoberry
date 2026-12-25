@@ -75,3 +75,4 @@ outputs
 mosquitto/data/**
 mosquitto/log/**
 !mosquitto/config/**
+.env.local

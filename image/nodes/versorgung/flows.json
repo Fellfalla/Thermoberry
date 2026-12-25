@@ -1,0 +1,306 @@
+[
+    {
+        "id": "f30e67471a283115",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "510cf4d6bf56f9b4",
+        "type": "tab",
+        "label": "Versorgung",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "3adff76c3143b767",
+        "type": "mqtt-broker",
+        "name": "Keller",
+        "broker": "192.168.1.38",
+        "port": "1884",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "85897a63bdfca8c1",
+        "type": "mqtt out",
+        "z": "510cf4d6bf56f9b4",
+        "name": "",
+        "topic": "sensors/heizraum/1",
+        "qos": "1",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "3adff76c3143b767",
+        "x": 590,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "b4437e271ab30429",
+        "type": "mqtt out",
+        "z": "510cf4d6bf56f9b4",
+        "name": "",
+        "topic": "sensors/heizraum/2",
+        "qos": "1",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "3adff76c3143b767",
+        "x": 590,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "02e5c3a438a093dd",
+        "type": "ds18b20",
+        "z": "510cf4d6bf56f9b4",
+        "name": "",
+        "sensorid": "28-00044c86b7ff",
+        "timer": "0.5",
+        "x": 100,
+        "y": 140,
+        "wires": [
+            [
+                "72f22d70322562db"
+            ]
+        ]
+    },
+    {
+        "id": "34bf1e9ba81f815f",
+        "type": "ds18b20",
+        "z": "510cf4d6bf56f9b4",
+        "name": "",
+        "sensorid": "28-0004641778ff",
+        "timer": "0.5",
+        "x": 100,
+        "y": 80,
+        "wires": [
+            [
+                "bb8f5ed66a53833f",
+                "1eccc0c361fb830f"
+            ]
+        ]
+    },
+    {
+        "id": "20f3f47fd9cc11da",
+        "type": "rpi-gpio out",
+        "z": "510cf4d6bf56f9b4",
+        "name": "pin12",
+        "pin": "18",
+        "set": false,
+        "level": "1",
+        "freq": "",
+        "out": "out",
+        "bcm": true,
+        "x": 370,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "138393cc4cf9495e",
+        "type": "mqtt in",
+        "z": "510cf4d6bf56f9b4",
+        "name": "",
+        "topic": "puffer/heizkreis/load",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "3adff76c3143b767",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 400,
+        "wires": [
+            [
+                "20f3f47fd9cc11da"
+            ]
+        ]
+    },
+    {
+        "id": "0a3c6cb44784c82a",
+        "type": "ds18b20",
+        "z": "510cf4d6bf56f9b4",
+        "name": "",
+        "sensorid": "28-0004633961ff",
+        "timer": "0.5",
+        "x": 100,
+        "y": 200,
+        "wires": [
+            [
+                "59db4ae8a81d75a6"
+            ]
+        ]
+    },
+    {
+        "id": "8d249e384d66a550",
+        "type": "mqtt out",
+        "z": "510cf4d6bf56f9b4",
+        "name": "",
+        "topic": "sensors/heizraum/3",
+        "qos": "1",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "3adff76c3143b767",
+        "x": 590,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "b1a096b4734b4485",
+        "type": "mqtt out",
+        "z": "510cf4d6bf56f9b4",
+        "name": "",
+        "topic": "sensors/heizraum/4",
+        "qos": "1",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "3adff76c3143b767",
+        "x": 590,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "390e310e4407d1e3",
+        "type": "ds18b20",
+        "z": "510cf4d6bf56f9b4",
+        "name": "",
+        "sensorid": "28-0004612509ff",
+        "timer": "0.5",
+        "x": 100,
+        "y": 260,
+        "wires": [
+            [
+                "07d5d8f990f9e67e"
+            ]
+        ]
+    },
+    {
+        "id": "07d5d8f990f9e67e",
+        "type": "function",
+        "z": "510cf4d6bf56f9b4",
+        "name": "korrekturwert",
+        "func": "msg.payload -= 7;\n\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 260,
+        "wires": [
+            [
+                "b1a096b4734b4485"
+            ]
+        ]
+    },
+    {
+        "id": "59db4ae8a81d75a6",
+        "type": "function",
+        "z": "510cf4d6bf56f9b4",
+        "name": "korrekturwert",
+        "func": "msg.payload -= 4;\n\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 200,
+        "wires": [
+            [
+                "8d249e384d66a550"
+            ]
+        ]
+    },
+    {
+        "id": "72f22d70322562db",
+        "type": "function",
+        "z": "510cf4d6bf56f9b4",
+        "name": "korrekturwert",
+        "func": "msg.payload -= 0;\n\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 140,
+        "wires": [
+            [
+                "b4437e271ab30429"
+            ]
+        ]
+    },
+    {
+        "id": "bb8f5ed66a53833f",
+        "type": "function",
+        "z": "510cf4d6bf56f9b4",
+        "name": "korrekturwert",
+        "func": "msg.payload -= 0;\n\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 80,
+        "wires": [
+            [
+                "85897a63bdfca8c1"
+            ]
+        ]
+    },
+    {
+        "id": "1eccc0c361fb830f",
+        "type": "debug",
+        "z": "510cf4d6bf56f9b4",
+        "name": "debug 1",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 320,
+        "y": 40,
+        "wires": []
+    }
+] 
