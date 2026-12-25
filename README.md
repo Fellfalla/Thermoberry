@@ -9,3 +9,6 @@
 # Run
 1. Run `make run` to launch node-red, mqtt, and pigpiod (for pin accessing)
 2. Run `make help` to get a list of all available commands
+
+# SD card images
+Raspberry Pis are flashed from ready-made images, see [image/README.md](image/README.md)

@@ -1,0 +1,19 @@
+[Unit]
+Description=Node-RED
+Requires=data-init.service
+After=data-init.service network.target
+StartLimitIntervalSec=0
+
+[Service]
+User=1000
+# Kein WorkingDirectory auf /data: systemd würde Node-RED ohne Datenpartition nicht starten
+Environment=NODE_OPTIONS=--max-old-space-size=128
+Environment=LG_WD=/tmp
+ExecStart=/usr/local/bin/node /opt/node-red/node_modules/node-red/red.js --userDir /data/node-red --settings /opt/node-red/settings.js
+KillSignal=SIGINT
+Restart=always
+RestartSec=10
+SyslogIdentifier=Node-RED
+
+[Install]
+WantedBy=multi-user.target

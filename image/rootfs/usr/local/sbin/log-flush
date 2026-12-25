@@ -1,0 +1,5 @@
+#!/bin/sh
+# Einziger Schreibweg für Logs, auch für kritische Meldungen. Maximal 5 x 20 MB.
+set -e
+journalctl -q -o short-iso --cursor-file=/run/log-flush.cursor >>/data/log/system.log
+logrotate -s /data/log/.logrotate.state /etc/logrotate-system.conf

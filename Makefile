@@ -66,6 +66,25 @@ secret: # create local secret
 secret:
 	echo "CREDENTIAL_FILE_KEY=$(shell gpg --gen-random --armor 1 18)" > .env.secret
 
+.PHONY: image
+image: # Builds the SD card image of a node, e.g. make image NODE=versorgung. Needs USER and PASSWORD in .env.local
+image: check_node
+	docker build --secret id=env,src=.env.local --build-arg NODE=$(NODE) --no-cache-filter build --output type=local,dest=image/build image
+
+.PHONY: image_test
+image_test: # Boots the image in an emulated Raspberry Pi 1 and checks it, including a power loss
+image_test: check_node
+	NODE=$(NODE) bash image/test.sh
+
+.PHONY: flash
+flash: # Writes the image to an SD card, e.g. make flash NODE=versorgung DEV=/dev/sda. Deletes everything on the card!
+flash: check_node
+	NODE=$(NODE) bash image/flash.sh $(DEV)
+
+.PHONY: check_node
+check_node:
+	@[ -n "$(NODE)" ] && [ -d "image/nodes/$(NODE)" ] || { echo "NODE fehlt oder unbekannt. Vorhanden: $$(ls image/nodes)"; exit 1; }
+
 .PHONY: help
 help: # outputs help notifications about this file
 help: 

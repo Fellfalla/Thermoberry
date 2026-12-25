@@ -1,0 +1,23 @@
+#!/bin/sh
+# Legt auf /data an, was fehlt. Vorhandene Daten bleiben unverändert.
+set -e
+if ! mountpoint -q /data; then
+    echo "Datenpartition fehlt, nutze RAM. Logs und Änderungen gehen beim Neustart verloren." >&2
+    mount -t tmpfs -o mode=755,size=64M,nosuid,nodev tmpfs /data
+fi
+install -d /data/log
+install -d -o 1000 -g 1000 /data/node-red
+install -d -m 700 /data/ssh
+
+key=/data/ssh/ssh_host_ed25519_key
+if ! ssh-keygen -y -P '' -f $key >/dev/null 2>&1; then
+    rm -f $key $key.pub
+    ssh-keygen -q -t ed25519 -N '' -C "$(hostname)" -f $key
+fi
+
+flows=/data/node-red/flows.json
+if ! python3 -m json.tool $flows /dev/null 2>/dev/null; then
+    [ ! -e $flows ] || mv $flows $flows.defekt
+    install -o 1000 -g 1000 -m 644 /opt/node-red/flows.json $flows
+fi
+sync -f /data
