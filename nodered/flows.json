@@ -4547,6 +4547,31 @@
         ]
     },
     {
+        "id": "7d1f0a52c3e84b05",
+        "type": "inject",
+        "z": "bcf4ea8afb5c8eb2",
+        "name": "Startwert anzeigen",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "min_flow_room_delta",
+        "payloadType": "flow",
+        "x": 660,
+        "y": 310,
+        "wires": [
+            [
+                "7d1f0a52c3e84b03"
+            ]
+        ]
+    },
+    {
         "id": "7d1f0a52c3e84b02",
         "type": "function",
         "z": "bcf4ea8afb5c8eb2",
@@ -4555,7 +4580,7 @@
         "outputs": 1,
         "timeout": "",
         "noerr": 0,
-        "initialize": "// Standardwert, bis ein gespeicherter Wert per MQTT kommt\nif (flow.get(\"min_flow_room_delta\") === undefined) {\n    flow.set(\"min_flow_room_delta\", 7);\n}\nnode.send({ payload: flow.get(\"min_flow_room_delta\") });",
+        "initialize": "// Standardwert, bis ein gespeicherter Wert per MQTT kommt\nif (flow.get(\"min_flow_room_delta\") === undefined) {\n    flow.set(\"min_flow_room_delta\", 7);\n}",
         "finalize": "",
         "libs": [],
         "x": 650,
@@ -4571,7 +4596,7 @@
         "type": "ui_numeric",
         "z": "bcf4ea8afb5c8eb2",
         "name": "",
-        "label": "Min. Delta Vorlauf/Raum",
+        "label": "Min. Delta",
         "tooltip": "Pumpe aus, wenn Vorlauf-Soll minus Raum-Soll kleiner ist [°C]",
         "group": "28bde750.d2c1f8",
         "order": 3,
